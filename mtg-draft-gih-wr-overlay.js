@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MTG Draft GIH WR Overlay
 // @namespace    http://tampermonkey.net/
-// @version      3.4
+// @version      3.5
 // @description  Toggle overlay showing Game In Hand win rates for MTG cards on Draftmancer and 17Lands, optionally filtered by deck colours
 // @author       You
 // @match        https://draftmancer.com/*
@@ -96,7 +96,10 @@
         SEVENTEENLANDS: {
             name: '17Lands',
             detect: () => window.location.hostname.includes('17lands.com'),
-            cardSelector: 'img[alt][src*="cards.scryfall.io"]',
+            // 17Lands serves pack images from its own CDN
+            // (cards.17landscapes.com/display/front/...); older pages used
+            // Scryfall's. Match both so a CDN swap doesn't silently find 0 cards.
+            cardSelector: 'img[alt][src*="cards.17landscapes.com"], img[alt][src*="cards.scryfall.io"]',
             imageContainerSelector: null, // Append directly to parent
             expansionDetector: detectExpansion17Lands,
             getCardName: getCardName17Lands,
